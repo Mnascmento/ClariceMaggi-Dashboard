@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anúncios e Vendas · Clarice Maggi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#403033;--wine:#7B474A;--mute:#6D645F;--cream:#FCFAF8;--paper:#FFFFFF;--blush:#EFE7E9;--line:#ECE5E1;--up:#356E35;--down:#AF2828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;font-size:14.5px;line-height:1.45}
+header{background:var(--ink);color:#FCFAF8;padding:22px 28px 0}
+.hin{max-width:1180px;margin:0 auto}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font-family:Cinzel,serif;font-weight:500;font-size:26px;letter-spacing:.06em;margin:0}
+.meta{font-size:12.5px;color:rgba(252,250,248,.72)}
+.meta b{color:#FCFAF8;font-weight:500}
+.pseg{display:inline-flex;background:rgba(252,250,248,.1);border-radius:999px;padding:3px;gap:2px;margin-top:8px}
+.pseg button{border:0;background:transparent;font:500 12.5px "DM Sans",sans-serif;color:rgba(252,250,248,.75);padding:6px 13px;border-radius:999px;cursor:pointer}
+.pseg button:hover{color:#FCFAF8}
+.pseg button[aria-pressed=true]{background:#FCFAF8;color:var(--ink)}
+.right{text-align:right}
+.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto}
+.tab{appearance:none;border:0;background:transparent;color:rgba(252,250,248,.7);font:500 14px "DM Sans",sans-serif;padding:11px 16px 13px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tab:hover{color:#FCFAF8;background:rgba(252,250,248,.06)}
+.tab[aria-selected=true]{background:var(--cream);color:var(--ink)}
+.tab i{width:9px;height:9px;border-radius:50%;display:inline-block}
+main{max-width:1180px;margin:0 auto;padding:24px 28px 48px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--mute)}
+.kpi .v{font-size:24px;font-weight:700;letter-spacing:-.01em;margin:2px 0;font-variant-numeric:tabular-nums}
+.dl{font-size:12px;font-weight:700;white-space:nowrap}
+.dl.up{color:var(--up)}.dl.down{color:var(--down)}.dl.flat,.dl.na{color:var(--mute);font-weight:500}
+.grid2{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+h2{font-size:15px;font-weight:700;margin:0}
+.seg{display:inline-flex;background:var(--blush);border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;font:500 12.5px "DM Sans",sans-serif;color:var(--mute);padding:6px 11px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(64,48,51,.12)}
+.cap{font-size:12.5px;color:var(--mute);margin:0 0 6px}
+svg text{font-family:"DM Sans",sans-serif}
+.ax{font-size:11.5px;fill:var(--mute)}.ax.faint{fill:#A79E99;font-size:10.5px}
+.grid{stroke:var(--line)}.base{stroke:#CFC6C1}.cross{stroke:#B5ABA6}
+.share{margin-top:4px}
+.sr{display:grid;grid-template-columns:86px 1fr 58px;gap:10px;align-items:center;margin:11px 0;font-size:13px;cursor:pointer;border-radius:6px}
+.sr:hover .t{filter:brightness(.97)}
+.sr .t{height:14px;background:var(--blush);border-radius:7px;overflow:hidden}
+.sr .t span{display:block;height:100%;border-radius:0 7px 7px 0}
+.sr .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.sr.off{opacity:.38}
+.eng{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.eng div{background:var(--blush);border-radius:10px;padding:10px 10px}
+.eng .l{font-size:12px;color:var(--mute)}.eng .v{font-size:16px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:10px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mute)}
+.col .b{width:100%;max-width:44px;background:var(--wine);border-radius:4px 4px 0 0}
+.col .p{color:var(--ink);font-weight:700}
+.donutw{display:flex;align-items:center;gap:22px;margin-top:8px}
+.gl div{font-size:13px;color:var(--mute);margin:6px 0}.gl b{color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--mute);margin:2px 0 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tcard{margin-top:16px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+th{font-size:11.5px;color:var(--mute);font-weight:500;text-align:right;padding:8px 10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover{background:#FAF6F5}
+tbody tr.sel{background:var(--blush)}
+tbody tr:last-child td{border-bottom:0}
+td .h{display:block;font-size:11.5px;color:var(--mute)}
+tfoot td{font-weight:700;border-top:1px solid #D9D0CC;border-bottom:0}
+.psec{margin-top:16px}
+.fmt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.fmt div{background:var(--blush);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--mute)}
+.fmt b{color:var(--ink);font-size:14px;display:block}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pcol h3{font-size:13px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.pcol h3 .ic{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;font-size:11px;color:#fff}
+.pi{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.pi:last-child{border-bottom:0}
+.pi .r{font-weight:700;color:var(--mute);font-size:13px;padding-top:1px}
+.pi .tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mute);margin-bottom:3px}
+.badge{background:var(--blush);color:var(--ink);border-radius:999px;padding:2px 8px;font-weight:500;font-size:11.5px}
+.pi a{color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.35;display:block}
+.pi a:hover{text-decoration:underline;text-decoration-color:var(--wine)}
+.pi .mx{font-size:12px;color:var(--mute);margin-top:3px;font-variant-numeric:tabular-nums}
+.pi .tot{text-align:right;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pi .tot span{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.pnone{font-size:13px;color:var(--mute);padding:14px 0}
+@media (max-width:980px){.pcols{grid-template-columns:1fr}}
+td .pv{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-top:3px}
+td .pvl{display:block;font-size:11.5px;color:var(--wine);font-weight:500;margin-top:5px}
+tbody tr.sel td{vertical-align:top}
+.empty{font-size:13px;color:var(--mute);padding:40px 0;text-align:center}
+footer{margin-top:28px;font-size:12px;color:var(--mute)}
+.tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .12s;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(64,48,51,.14);border-radius:10px;padding:10px 12px;font-size:13px;min-width:170px;z-index:9}
+.tt{font-weight:700;margin-bottom:6px}.tr{display:flex;align-items:center;color:var(--mute)}.tr i{width:10px;height:10px;border-radius:3px;margin-right:6px;display:inline-block}.tr b{margin-left:auto;padding-left:14px;color:var(--ink)}
+.tr.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;color:var(--ink)}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2,.aud{grid-template-columns:1fr}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}header,main{padding-left:16px;padding-right:16px}}
+
+.nav{display:flex;gap:6px;margin-top:8px}
+.nav a{font-size:12.5px;color:rgba(252,250,248,.75);text-decoration:none;padding:4px 10px;border-radius:999px;border:1px solid rgba(252,250,248,.18)}
+.nav a:hover{color:#FCFAF8;border-color:rgba(252,250,248,.45)}
+.nav a.on{background:rgba(252,250,248,.14);color:#FCFAF8;border-color:transparent}
+.kpi .sub{font-size:11.5px;color:var(--mute);margin-top:2px}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--wine);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--ink);margin-bottom:16px}
+.note b{font-weight:700}
+.stg{display:grid;grid-template-columns:230px 1fr 92px;gap:12px;align-items:center;margin:10px 0;font-size:13px}
+.stg .t{height:16px;background:var(--blush);border-radius:8px;overflow:hidden}
+.stg .t span{display:block;height:100%;border-radius:0 8px 8px 0}
+.stg .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.stg .n small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.stg .nm small{display:block;color:var(--mute);font-size:11px}
+.kind{display:inline-block;font-size:10.5px;border-radius:999px;padding:1px 7px;margin-left:6px;background:var(--blush);color:var(--mute);vertical-align:1px}
+.kind.buy{background:#E4EFE4;color:var(--up)}.kind.refund{background:#F6E3E3;color:var(--down)}
+.st{font-size:11px;border-radius:999px;padding:2px 8px;font-weight:500}
+.st.on{background:#E4EFE4;color:var(--up)}.st.off{background:var(--blush);color:var(--mute)}
+td .bar{display:inline-block;height:6px;border-radius:3px;background:#3A73B0;vertical-align:middle;margin-right:8px}
+.share .sr{grid-template-columns:120px 1fr 58px}
+@media (max-width:560px){.stg{grid-template-columns:120px 1fr 70px}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div class="row">
+    <div><h1>CLARICE MAGGI</h1><div class="meta">Painel de anúncios, leads e vendas</div>
+      <div class="nav"><a href="../">Redes sociais</a><a class="on" href="./">Anúncios e vendas</a></div></div>
+    <div class="right"><div class="meta"><b id="per"></b> · vs. <span id="prev"></span> · atualizado <b id="upd"></b></div>
+      <div class="pseg" id="pseg"><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="90">90 dias</button></div></div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<main id="main"></main>
+<script>
+const VD = {"updated":"07/12/2026","periods":{"7":{"label":"7 dias","unit":"dia","period":"30 nov – 6 dez 2026","prevPeriod":"23 – 29 nov 2026","weeks":["seg 30","ter 1","qua 2","qui 3","sex 4","sáb 5","dom 6"],"partial":[false,false,false,false,false,false,true],"ads":{"spend":711.28,"impr":24527,"reach":11259,"clicks":2005,"link":1229,"lpv":1118,"cad":212,"leads":164,"conv":4,"chk":0,"buy":0,"prev":{"spend":0,"impr":0,"reach":0,"clicks":0,"link":0,"lpv":0,"cad":0,"leads":0,"conv":0,"chk":0,"buy":0},"s":{"spend":[0,42.63,121.34,103.32,93.21,136.23,214.52],"cad":[0,9,48,31,15,41,68],"leads":[0,0,0,17,41,39,67],"clicks":[0,124,438,361,286,312,484],"impr":[0,3947,4313,3856,3188,3717,5505]}},"crm":{"leads":2398,"prev":2733,"s":[390,312,329,308,362,337,360]},"funnels":[{"key":"bf","name":"Black Friday 2026","color":"#8E3B46","stages":[{"name":"Lead BF","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Carrinho abandonado","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Comprou 1","kind":"buy","count":5,"value":0,"prevCount":7,"prevValue":0},{"name":"Comprou 2","kind":"buy","count":0,"value":0,"prevCount":1,"prevValue":0},{"name":"Comprou 3","kind":"buy","count":6,"value":0,"prevCount":26,"prevValue":0},{"name":"Upgrade Completo","kind":"buy","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Perdido/Reembolsado","kind":"refund","count":0,"value":0,"prevCount":0,"prevValue":0}],"opps":11,"orders":11,"refunds":0,"value":0,"orderValue":0,"prev":{"opps":34,"orders":34,"refunds":0,"value":0,"orderValue":0}},{"key":"di","name":"Decoração Inteligente – DEZ26","color":"#C8892B","stages":[{"name":"Inscritos","kind":"lead","count":428,"value":0,"prevCount":0,"prevValue":0},{"name":"Follow-Up","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Recuperação","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Compra Aprovada","kind":"buy","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Reembolso","kind":"refund","count":0,"value":0,"prevCount":0,"prevValue":0}],"opps":428,"orders":0,"refunds":0,"value":0,"orderValue":0,"prev":{"opps":0,"orders":0,"refunds":0,"value":0,"orderValue":0}}],"camps":[{"name":"[LEAD - DI - L2]","status":"ACTIVE","spend":711.28,"impr":24527,"clicks":2005}]},"30":{"label":"30 dias","unit":"semana","period":"6 nov – 6 dez 2026","prevPeriod":"6 out – 5 nov 2026","weeks":["6–8 nov","9–15 nov","16–22 nov","23–29 nov","30 nov–6 dez"],"partial":[true,false,false,false,true],"ads":{"spend":711.28,"impr":24527,"reach":11259,"clicks":2005,"link":1229,"lpv":1118,"cad":212,"leads":164,"conv":4,"chk":0,"buy":0,"prev":{"spend":0,"impr":0,"reach":0,"clicks":0,"link":0,"lpv":0,"cad":0,"leads":0,"conv":0,"chk":0,"buy":0},"s":{"spend":[0,0,0,0,711.28],"cad":[0,0,0,0,212],"leads":[0,0,0,0,164],"clicks":[0,0,0,0,2005],"impr":[0,0,0,0,24527]}},"crm":{"leads":14524,"prev":3536,"s":[1757,4540,3096,2733,2398]},"funnels":[{"key":"bf","name":"Black Friday 2026","color":"#8E3B46","stages":[{"name":"Lead BF","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Carrinho abandonado","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Comprou 1","kind":"buy","count":47,"value":0,"prevCount":0,"prevValue":0},{"name":"Comprou 2","kind":"buy","count":3,"value":0,"prevCount":0,"prevValue":0},{"name":"Comprou 3","kind":"buy","count":59,"value":0,"prevCount":0,"prevValue":0},{"name":"Upgrade Completo","kind":"buy","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Perdido/Reembolsado","kind":"refund","count":0,"value":0,"prevCount":0,"prevValue":0}],"opps":109,"orders":109,"refunds":0,"value":0,"orderValue":0,"prev":{"opps":0,"orders":0,"refunds":0,"value":0,"orderValue":0}},{"key":"di","name":"Decoração Inteligente – DEZ26","color":"#C8892B","stages":[{"name":"Inscritos","kind":"lead","count":428,"value":0,"prevCount":0,"prevValue":0},{"name":"Follow-Up","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Recuperação","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Compra Aprovada","kind":"buy","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Reembolso","kind":"refund","count":0,"value":0,"prevCount":0,"prevValue":0}],"opps":428,"orders":0,"refunds":0,"value":0,"orderValue":0,"prev":{"opps":0,"orders":0,"refunds":0,"value":0,"orderValue":0}}],"camps":[{"name":"[LEAD - DI - L2]","status":"ACTIVE","spend":711.28,"impr":24527,"clicks":2005}]},"90":{"label":"90 dias","unit":"mês","period":"8 set – 6 dez 2026","prevPeriod":"10 jun – 7 set 2026","weeks":["8–30 set","out","nov","1–6 dez"],"partial":[true,false,false,true],"ads":{"spend":3708.64,"impr":121687,"reach":45107,"clicks":8246,"link":5536,"lpv":4421,"cad":1020,"leads":164,"conv":222,"chk":2,"buy":0,"prev":{"spend":5172.13,"impr":246327,"reach":36624,"clicks":15594,"link":9303,"lpv":6641,"cad":641,"leads":0,"conv":1128,"chk":147,"buy":52},"s":{"spend":[2997.36,0,0,711.28],"cad":[808,0,0,212],"leads":[0,0,0,164],"clicks":[6241,0,0,2005],"impr":[97160,0,0,24527]}},"crm":{"leads":19963,"prev":2450,"s":[1894,248,15813,2008]},"funnels":[{"key":"bf","name":"Black Friday 2026","color":"#8E3B46","stages":[{"name":"Lead BF","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Carrinho abandonado","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Comprou 1","kind":"buy","count":47,"value":0,"prevCount":0,"prevValue":0},{"name":"Comprou 2","kind":"buy","count":3,"value":0,"prevCount":0,"prevValue":0},{"name":"Comprou 3","kind":"buy","count":59,"value":0,"prevCount":0,"prevValue":0},{"name":"Upgrade Completo","kind":"buy","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Perdido/Reembolsado","kind":"refund","count":0,"value":0,"prevCount":0,"prevValue":0}],"opps":109,"orders":109,"refunds":0,"value":0,"orderValue":0,"prev":{"opps":0,"orders":0,"refunds":0,"value":0,"orderValue":0}},{"key":"di","name":"Decoração Inteligente – DEZ26","color":"#C8892B","stages":[{"name":"Inscritos","kind":"lead","count":428,"value":0,"prevCount":0,"prevValue":0},{"name":"Follow-Up","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Recuperação","kind":"lead","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Compra Aprovada","kind":"buy","count":0,"value":0,"prevCount":0,"prevValue":0},{"name":"Reembolso","kind":"refund","count":0,"value":0,"prevCount":0,"prevValue":0}],"opps":428,"orders":0,"refunds":0,"value":0,"orderValue":0,"prev":{"opps":0,"orders":0,"refunds":0,"value":0,"orderValue":0}}],"camps":[{"name":"DECORAÇÃO INT_SET2026 [AUTO] [GERAL] - 02","status":"PAUSED","spend":1955.55,"impr":65566,"clicks":3924},{"name":"DECORAÇÃO INT_SET2026 [AUTO] [GERAL]","status":"PAUSED","spend":988.45,"impr":26661,"clicks":1887},{"name":"[LEAD - DI - L2]","status":"ACTIVE","spend":711.28,"impr":24527,"clicks":2005},{"name":"[RMKT] [CARRINHO] [D1 SET26] 01","status":"PAUSED","spend":53.36,"impr":4933,"clicks":430}]}}};
+const D = {};
+function setPeriod(k) { Object.assign(D, VD.periods[k], { pkey: k }); }
+setPeriod("30");
+// ---------- helpers ----------
+const nf = new Intl.NumberFormat("pt-BR");
+function fmt(n) { return n == null ? "—" : nf.format(n); }
+function short(n) {
+  if (n == null) return "—";
+  const a = Math.abs(n);
+  if (a >= 1e6) return (n / 1e6).toLocaleString("pt-BR", { maximumFractionDigits: a < 1e7 ? 2 : 1 }) + " mi";
+  if (a >= 1e3) return (n / 1e3).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil";
+  return nf.format(n);
+}
+function delta(ch) {
+  if (ch == null) return '<span class="dl na">sem comparação</span>';
+  const up = ch > 0, z = ch === 0;
+  const cls = z ? "flat" : up ? "up" : "down";
+  const arrow = z ? "→" : up ? "▲" : "▼";
+  return `<span class="dl ${cls}">${arrow} ${Math.abs(ch).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%</span>`;
+}
+function niceMax(v) {
+  const p = Math.pow(10, Math.floor(Math.log10(v || 1)));
+  for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p;
+  return 10 * p;
+}
+const tip = (() => {
+  const el = document.createElement("div"); el.className = "tip"; document.body.appendChild(el);
+  return {
+    show(html, x, y) {
+      el.innerHTML = html; el.style.opacity = 1;
+      const r = el.getBoundingClientRect();
+      let left = x + 14, top = y + 14;
+      if (left + r.width > innerWidth - 8) left = x - r.width - 14;
+      if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+      el.style.left = left + "px"; el.style.top = top + "px";
+    },
+    hide() { el.style.opacity = 0; }
+  };
+})();
+const NS = "http://www.w3.org/2000/svg";
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// Stacked weekly bars: series = [{name,color,values}]
+function stackedBars(host, series, opts = {}) {
+  host.innerHTML = "";
+  const W = host.clientWidth || 640, H = opts.height || 260;
+  const m = { t: 12, r: 8, b: 44, l: 56 };
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img" }, host);
+  const n = D.weeks.length, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const tot = D.weeks.map((_, i) => series.reduce((s, x) => s + x.values[i], 0));
+  const max = niceMax(Math.max(...tot));
+  for (let k = 0; k <= 4; k++) {
+    const v = (max / 4) * k, y = m.t + ih - (v / max) * ih;
+    svgEl("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, class: k ? "grid" : "base" }, svg);
+    svgEl("text", { x: m.l - 8, y: y + 4, "text-anchor": "end", class: "ax" }, svg).textContent = (opts.ax||short)(v);
+  }
+  const bw = Math.min(56, (iw / n) * 0.56);
+  D.weeks.forEach((w, i) => {
+    const cx = m.l + (iw / n) * (i + 0.5);
+    let y0 = m.t + ih;
+    const g = svgEl("g", {}, svg);
+    series.forEach((s, si) => {
+      const v = s.values[i]; if (!v) return;
+      const h = (v / max) * ih;
+      const isTop = series.slice(si + 1).every(x => !x.values[i]);
+      const yTop = y0 - h;
+      const hh = Math.max(0, h - (isTop ? 0 : 2));
+      if (isTop) {
+        const r = Math.min(4, hh, bw / 2);
+        svgEl("path", { d: `M${cx - bw / 2},${y0} V${yTop + r} Q${cx - bw / 2},${yTop} ${cx - bw / 2 + r},${yTop} H${cx + bw / 2 - r} Q${cx + bw / 2},${yTop} ${cx + bw / 2},${yTop + r} V${y0} Z`,
+          fill: s.color, opacity: D.partial[i] ? 0.55 : 1 }, g);
+      } else {
+        svgEl("rect", { x: cx - bw / 2, y: yTop + 2, width: bw, height: hh, fill: s.color, opacity: D.partial[i] ? 0.55 : 1 }, g);
+      }
+      y0 = yTop;
+    });
+    const lab = svgEl("text", { x: cx, y: H - m.b + 18, "text-anchor": "middle", class: "ax" }, svg);
+    lab.textContent = w;
+    if (D.partial[i]) svgEl("text", { x: cx, y: H - m.b + 32, "text-anchor": "middle", class: "ax faint" }, svg).textContent = "parcial";
+    const hit = svgEl("rect", { x: cx - (iw / n) / 2, y: m.t, width: iw / n, height: ih, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", ev => {
+      const rows = series.filter(s => s.values[i]).map(s => `<div class="tr"><i style="background:${s.color}"></i>${s.name}<b>${(opts.f||fmt)(s.values[i])}</b></div>`).reverse().join("");
+      tip.show(`<div class="tt">${w}${D.partial[i] ? " · período parcial" : ""}</div>${rows}${series.length>1?`<div class="tr tot">Total<b>${(opts.f||fmt)(tot[i])}</b></div>`:""}`, ev.clientX, ev.clientY);
+      g.style.filter = "brightness(1.08)";
+    });
+    hit.addEventListener("mouseleave", () => { tip.hide(); g.style.filter = ""; });
+  });
+}
+
+// Single-series line with crosshair
+function lineChart(host, values, color, label, opts = {}) {
+  host.innerHTML = "";
+  const W = host.clientWidth || 640, H = opts.height || 260;
+  const m = { t: 16, r: 16, b: 44, l: 56 };
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img" }, host);
+  const n = values.length, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const max = niceMax(Math.max(...values, 1));
+  for (let k = 0; k <= 4; k++) {
+    const v = (max / 4) * k, y = m.t + ih - (v / max) * ih;
+    svgEl("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, class: k ? "grid" : "base" }, svg);
+    svgEl("text", { x: m.l - 8, y: y + 4, "text-anchor": "end", class: "ax" }, svg).textContent = (opts.ax||short)(v);
+  }
+  const X = i => m.l + (iw / (n - 1)) * i, Y = v => m.t + ih - (v / max) * ih;
+  // area
+  let d = values.map((v, i) => `${i ? "L" : "M"}${X(i)},${Y(v)}`).join(" ");
+  svgEl("path", { d: d + ` L${X(n - 1)},${m.t + ih} L${X(0)},${m.t + ih} Z`, fill: color, opacity: 0.08 }, svg);
+  // solid for complete weeks, dashed into partial ends
+  const seg = (a, b, dash) => svgEl("path", { d: `M${X(a)},${Y(values[a])} L${X(b)},${Y(values[b])}`, stroke: color, "stroke-width": 2, fill: "none", "stroke-dasharray": dash ? "4 4" : "none", "stroke-linecap": "round" }, svg);
+  for (let i = 0; i < n - 1; i++) seg(i, i + 1, D.partial[i] || D.partial[i + 1]);
+  values.forEach((v, i) => svgEl("circle", { cx: X(i), cy: Y(v), r: 4, fill: D.partial[i] ? "#FCFAF8" : color, stroke: color, "stroke-width": 2 }, svg));
+  D.weeks.forEach((w, i) => {
+    svgEl("text", { x: X(i), y: H - m.b + 18, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle", class: "ax" }, svg).textContent = w;
+    if (D.partial[i]) svgEl("text", { x: X(i), y: H - m.b + 32, "text-anchor": i === 0 ? "start" : "end", class: "ax faint" }, svg).textContent = "parcial";
+  });
+  const cross = svgEl("line", { y1: m.t, y2: m.t + ih, class: "cross", opacity: 0 }, svg);
+  const dot = svgEl("circle", { r: 6, fill: color, stroke: "#fff", "stroke-width": 2, opacity: 0 }, svg);
+  const hit = svgEl("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect();
+    const px = (ev.clientX - r.left) * (W / r.width);
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - m.l) / (iw / (n - 1)))));
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("opacity", 1);
+    dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(values[i])); dot.setAttribute("opacity", 1);
+    tip.show(`<div class="tt">${D.weeks[i]}${D.partial[i] ? " · período parcial" : ""}</div><div class="tr"><i style="background:${color}"></i>${label}<b>${(opts.f||fmt)(values[i])}</b></div>`, ev.clientX, ev.clientY);
+  });
+  hit.addEventListener("mouseleave", () => { tip.hide(); cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
+}
+
+</script>
+<script>
+document.getElementById("upd").textContent = VD.updated;
+const money = v => v == null ? "—" : "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const moneyShort = v => { if (v == null) return "—"; const a = Math.abs(v); if (a >= 1e6) return "R$ " + (v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2}) + " mi"; if (a >= 1e4) return "R$ " + (v/1e3).toLocaleString("pt-BR",{maximumFractionDigits:1}) + " mil"; return "R$ " + v.toLocaleString("pt-BR",{maximumFractionDigits:0}); };
+const pct = (a, b) => b ? (a / b * 100) : null;
+const pctTxt = v => v == null ? "—" : v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+const ch = (c, p) => (p == null || p === 0) ? null : (c / p - 1) * 100;
+const div = (a, b) => b ? a / b : null;
+const AD = "#3A73B0", LD = "#5C9A47";
+const TABS = () => [{ key: "all", name: "Visão geral" }, { key: "ads", name: "Anúncios Meta", color: AD }, { key: "leads", name: "Leads", color: LD }, ...D.funnels.map(f => ({ key: f.key, name: f.name, color: f.color }))];
+let cur = "all", metric = null;
+const UNIT = { dia: ["por dia", "Barra clara = último dia, ainda sendo consolidado."], semana: ["por semana", "Barras claras = semanas incompletas."], "mês": ["por mês", "Barras claras = meses incompletos."] };
+const UNITL = { dia: "Ponto vazado = último dia, ainda sendo consolidado.", semana: "Pontos vazados e linha tracejada = semanas incompletas.", "mês": "Pontos vazados e linha tracejada = meses incompletos." };
+
+function kpi(l, v, c, sub) { return `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${c === undefined ? '<span class="dl na">&nbsp;</span>' : delta(c)}${sub ? `<div class="sub">${sub}</div>` : ""}</div>`; }
+function totals() {
+  const F = D.funnels, s = k => F.reduce((a, f) => a + f[k], 0), sp = k => F.reduce((a, f) => a + f.prev[k], 0);
+  return { opps: s("opps"), orders: s("orders"), refunds: s("refunds"), value: s("value"), orderValue: s("orderValue"),
+    prev: { opps: sp("opps"), orders: sp("orders"), refunds: sp("refunds"), value: sp("value"), orderValue: sp("orderValue") } };
+}
+const noValues = () => VD.periods["90"].funnels.every(f => f.stages.every(s => !s.value && !s.prevValue));
+const valTxt = v => noValues() ? "—" : money(v);
+function valueNote() {
+  return noValues() ? `<div class="note"><b>Valores ainda não preenchidos.</b> As oportunidades estão sem valor cadastrado no CRM. Assim que os valores forem preenchidos, os campos de valor deste painel passam a aparecer automaticamente.</div>` : "";
+}
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = TABS().map(n =>
+    `<button class="tab" role="tab" data-k="${n.key}" aria-selected="${n.key === cur}">${n.color ? `<i style="background:${n.color}"></i>` : ""}${n.name}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { cur = b.dataset.k; metric = null; render(); });
+}
+function segHTML(id, opts, active) {
+  return `<div class="seg" id="${id}">${opts.map(([k, l]) => `<button data-m="${k}" aria-pressed="${k === active}">${l}</button>`).join("")}</div>`;
+}
+function bindSeg(id) { document.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { metric = b.dataset.m; render(); }); }
+
+// ---------- tables ----------
+function funnelTable(selKey) {
+  const T = totals();
+  const rows = D.funnels.map(f => {
+    const sel = f.key === selKey, pv = f.prev;
+    const c = (v, p, fn) => sel ? `${fn(v)}<span class="pv">${fn(p)}</span>` : fn(v);
+    return `<tr data-k="${f.key}" class="${sel ? "sel" : ""}"><td><span class="dot" style="background:${f.color}"></span>${f.name}${sel ? `<span class="pvl">Período anterior: ${D.prevPeriod}</span>` : ""}</td>
+      <td>${c(f.opps, pv.opps, fmt)}</td><td>${c(f.orders, pv.orders, fmt)}</td><td>${c(f.refunds, pv.refunds, fmt)}</td>
+      <td>${c(pct(f.orders, f.opps), pct(pv.orders, pv.opps), pctTxt)}</td><td>${c(f.value, pv.value, valTxt)}</td><td>${c(f.orderValue, pv.orderValue, valTxt)}</td><td>${delta(ch(f.orders, pv.orders))}</td></tr>`;
+  }).join("");
+  return `<div class="card tcard"><div class="ch"><h2>Comparativo entre funis</h2><span class="cap" style="margin:0">Clique numa linha para abrir o funil · pedidos vs. período anterior</span></div>
+    <div class="tw"><table id="ftbl"><thead><tr><th>Funil</th><th>Oportunidades</th><th>Pedidos</th><th>Reembolsos</th><th>Conversão</th><th>Valor das oportunidades</th><th>Valor dos pedidos</th><th>Pedidos</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td>Total</td><td>${fmt(T.opps)}</td><td>${fmt(T.orders)}</td><td>${fmt(T.refunds)}</td><td>${pctTxt(pct(T.orders, T.opps))}</td><td>${valTxt(T.value)}</td><td>${valTxt(T.orderValue)}</td><td></td></tr></tfoot></table></div>
+    <p class="cap" style="margin:10px 0 0">Pedidos = oportunidades nas etapas de compra. Conversão = pedidos ÷ oportunidades. Contagem pela data de entrada da oportunidade no funil.</p></div>`;
+}
+function bindFunnelTable() { document.querySelectorAll("#ftbl tbody tr").forEach(r => r.onclick = () => { cur = cur === r.dataset.k ? "all" : r.dataset.k; metric = null; render(); }); }
+function campTable() {
+  const C = [...D.camps].sort((a, b) => b.spend - a.spend), tot = C.reduce((s, c) => s + c.spend, 0);
+  if (!C.length) return `<div class="card tcard"><h2>Campanhas</h2><div class="empty">Nenhuma campanha com investimento neste período.</div></div>`;
+  return `<div class="card tcard"><div class="ch"><h2>Campanhas com investimento no período</h2><span class="cap" style="margin:0">${C.length} campanha${C.length > 1 ? "s" : ""} · ordenadas por investimento</span></div>
+   <div class="tw"><table><thead><tr><th>Campanha</th><th>Status</th><th>Investimento</th><th>% do total</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th></tr></thead><tbody>` +
+   C.map(c => `<tr style="cursor:default"><td>${c.name}</td><td><span class="st ${c.status === "ACTIVE" ? "on" : "off"}">${c.status === "ACTIVE" ? "Ativa" : "Pausada"}</span></td><td>${money(c.spend)}</td>
+     <td><span class="bar" style="width:${Math.max(2, c.spend / tot * 60)}px"></span>${pctTxt(pct(c.spend, tot))}</td><td>${fmt(c.impr)}</td><td>${fmt(c.clicks)}</td><td>${pctTxt(pct(c.clicks, c.impr))}</td><td>${money(div(c.spend, c.clicks))}</td></tr>`).join("") +
+   `</tbody><tfoot><tr><td>Total</td><td></td><td>${money(tot)}</td><td>100%</td><td>${fmt(C.reduce((s, c) => s + c.impr, 0))}</td><td>${fmt(C.reduce((s, c) => s + c.clicks, 0))}</td><td></td><td></td></tr></tfoot></table></div></div>`;
+}
+function shareBars(items, total, f) {
+  return items.map(x => `<div class="sr ${x.off ? "off" : ""}" data-k="${x.key}"><span><i class="dot" style="background:${x.color}"></i>${x.short || x.name}</span><div class="t"><span style="width:${total ? Math.max(1, x.v / total * 100) : 0}%;background:${x.color}"></span></div><span class="n">${f ? f(x.v) : fmt(x.v)}</span></div>`).join("");
+}
+function bindShare() { document.querySelectorAll(".sr[data-k]").forEach(r => r.onclick = () => { cur = cur === r.dataset.k ? "all" : r.dataset.k; metric = null; render(); }); }
+
+// ---------- views ----------
+function viewAll() {
+  const A = D.ads, T = totals(), C = D.crm;
+  metric = metric || "leads";
+  const M = { leads: ["Novos leads", C.s, LD, fmt], spend: ["Investimento", A.s.spend, AD, money], cad: ["Cadastros pelos anúncios", A.s.cad, AD, fmt], clicks: ["Cliques nos anúncios", A.s.clicks, AD, fmt] };
+  const m = M[metric];
+  const fsh = D.funnels.map(f => ({ key: f.key, name: f.name, short: f.key === "bf" ? "Black Friday" : "Decoração Int.", color: f.color, v: f.orders }));
+  return valueNote() + `<div class="kpis">` +
+    kpi("Investimento em anúncios", moneyShort(A.spend), ch(A.spend, A.prev.spend)) +
+    kpi("Novos leads", fmt(C.leads), ch(C.leads, C.prev)) +
+    kpi("Custo por cadastro", money(div(A.spend, A.cad)), undefined, "investimento ÷ cadastros dos anúncios") +
+    kpi("Oportunidades", fmt(T.opps), ch(T.opps, T.prev.opps)) +
+    kpi("Pedidos", fmt(T.orders), ch(T.orders, T.prev.orders)) +
+    kpi("Valor das oportunidades", valTxt(T.value), noValues() ? undefined : ch(T.value, T.prev.value)) +
+    `</div><div class="grid2"><div class="card"><div class="ch"><h2>${m[0]} ${UNIT[D.unit][0]}</h2>${segHTML("metric", [["leads", "Leads"], ["spend", "Investimento"], ["cad", "Cadastros"], ["clicks", "Cliques"]], metric)}</div>
+      <p class="cap">${UNIT[D.unit][1]} Passe o mouse para ver os valores.</p><div id="chart"></div></div>
+      <div class="card"><h2>Pedidos por funil</h2><p class="cap">Clique num funil para abrir o detalhe.</p><div class="share">${shareBars(fsh, T.orders)}</div>
+      <div class="eng"><div><div class="l">Oportunidades</div><div class="v">${fmt(T.opps)}</div></div><div><div class="l">Pedidos</div><div class="v">${fmt(T.orders)}</div></div><div><div class="l">Conversão</div><div class="v">${pctTxt(pct(T.orders, T.opps))}</div></div></div></div></div>` +
+    funnelTable(null) + campTable();
+}
+function afterAll() {
+  const A = D.ads, C = D.crm;
+  const M = { leads: ["Novos leads", C.s, LD, fmt, short], spend: ["Investimento", A.s.spend, AD, money, moneyShort], cad: ["Cadastros", A.s.cad, AD, fmt, short], clicks: ["Cliques", A.s.clicks, AD, fmt, short] };
+  const m = M[metric];
+  stackedBars(document.getElementById("chart"), [{ name: m[0], color: m[2], values: m[1] }], { height: 270, f: m[3], ax: m[4] });
+  bindSeg("metric"); bindShare(); bindFunnelTable();
+}
+
+function viewAds() {
+  const A = D.ads, P = A.prev;
+  metric = metric || "spend";
+  const steps = [["Impressões", A.impr], ["Cliques", A.clicks], ["Cliques no link", A.link], ["Visualizações da página", A.lpv], ["Cadastros", A.cad]];
+  const row = (l, c, p, f) => `<tr style="cursor:default"><td>${l}</td><td>${f(c)}</td><td>${P.spend || P.impr ? f(p) : "—"}</td><td>${delta(ch(c, p))}</td></tr>`;
+  return `<div class="kpis">` +
+    kpi("Investimento", money(A.spend), ch(A.spend, P.spend)) +
+    kpi("Impressões", short(A.impr), ch(A.impr, P.impr)) +
+    kpi("Alcance", short(A.reach), ch(A.reach, P.reach)) +
+    kpi("Cliques", fmt(A.clicks), ch(A.clicks, P.clicks), "CTR " + pctTxt(pct(A.clicks, A.impr))) +
+    kpi("Cadastros", fmt(A.cad), ch(A.cad, P.cad), "eventos de cadastro do pixel") +
+    kpi("Custo por cadastro", money(div(A.spend, A.cad)), undefined, P.cad ? `período anterior: ${money(div(P.spend, P.cad))}` : "sem comparação") +
+    `</div><div class="grid2"><div class="card"><div class="ch"><h2 id="ctitle"></h2>${segHTML("metric", [["spend", "Investimento"], ["cad", "Cadastros"], ["leads", "Leads"], ["clicks", "Cliques"], ["impr", "Impressões"]], metric)}</div>
+      <p class="cap">${UNITL[D.unit]}</p><div id="chart"></div></div>
+      <div class="card"><h2>Do anúncio ao cadastro</h2><p class="cap">Quantas pessoas avançaram em cada passo.</p><div class="share">` +
+      steps.map(([l, v], i) => `<div class="sr" style="cursor:default;grid-template-columns:150px 1fr 70px"><span>${l}</span><div class="t"><span style="width:${A.impr ? Math.max(1, Math.sqrt(v / A.impr) * 100) : 0}%;background:${AD};opacity:${1 - i * .13}"></span></div><span class="n">${v < 1e4 ? fmt(v) : short(v)}</span></div>`).join("") +
+      `</div><div class="eng"><div><div class="l">CPC</div><div class="v">${money(div(A.spend, A.clicks))}</div></div><div><div class="l">CPM</div><div class="v">${money(A.impr ? A.spend / A.impr * 1000 : null)}</div></div><div><div class="l">Leads (pixel)</div><div class="v">${fmt(A.leads)}</div></div></div>
+      <p class="cap" style="margin:10px 0 0">Barras em escala proporcional suavizada para que todos os passos fiquem visíveis.</p></div></div>
+    <div class="card tcard"><div class="ch"><h2>Período atual vs. anterior</h2><span class="cap" style="margin:0">${D.period} vs. ${D.prevPeriod}</span></div>
+     <div class="tw"><table style="min-width:520px"><thead><tr><th>Métrica</th><th>Atual</th><th>Anterior</th><th>Variação</th></tr></thead><tbody>` +
+      row("Investimento", A.spend, P.spend, money) + row("Impressões", A.impr, P.impr, fmt) + row("Alcance", A.reach, P.reach, fmt) + row("Cliques", A.clicks, P.clicks, fmt) +
+      row("Cliques no link", A.link, P.link, fmt) + row("Visualizações da página", A.lpv, P.lpv, fmt) + row("Cadastros", A.cad, P.cad, fmt) + row("Leads (pixel)", A.leads, P.leads, fmt) +
+      row("Conversas iniciadas", A.conv, P.conv, fmt) + row("Checkouts iniciados", A.chk, P.chk, fmt) + row("Compras (pixel)", A.buy, P.buy, fmt) +
+      `</tbody></table></div>${!P.spend ? `<p class="cap" style="margin:10px 0 0">Não houve investimento em anúncios no período anterior.</p>` : ""}</div>` + campTable();
+}
+function afterAds() {
+  const A = D.ads;
+  const M = { spend: ["Investimento", money], cad: ["Cadastros", fmt], leads: ["Leads (pixel)", fmt], clicks: ["Cliques", fmt], impr: ["Impressões", fmt] };
+  document.getElementById("ctitle").textContent = `${M[metric][0]} ${UNIT[D.unit][0]}`;
+  lineChart(document.getElementById("chart"), A.s[metric], AD, M[metric][0], { f: M[metric][1], ax: metric === "spend" ? moneyShort : short });
+  bindSeg("metric");
+}
+
+function viewLeads() {
+  const C = D.crm, A = D.ads, T = totals();
+  const days = { "7": 7, "30": 31, "90": 90 }[D.pkey];
+  const fsh = D.funnels.map(f => ({ key: f.key, name: f.name, short: f.key === "bf" ? "Black Friday" : "Decoração Int.", color: f.color, v: f.opps }));
+  return `<div class="kpis">` +
+    kpi("Novos leads", fmt(C.leads), ch(C.leads, C.prev)) +
+    kpi("Média por dia", fmt(Math.round(C.leads / days)), undefined, `período anterior: ${fmt(Math.round(C.prev / days))}/dia`) +
+    kpi("Cadastros pelos anúncios", fmt(A.cad), ch(A.cad, A.prev.cad)) +
+    kpi("Custo por lead", money(div(A.spend, C.leads)), undefined, "investimento ÷ novos leads") +
+    kpi("Oportunidades criadas", fmt(T.opps), ch(T.opps, T.prev.opps)) +
+    kpi("Pedidos", fmt(T.orders), ch(T.orders, T.prev.orders)) +
+    `</div><div class="grid2"><div class="card"><div class="ch"><h2>Novos leads ${UNIT[D.unit][0]}</h2></div><p class="cap">${UNITL[D.unit]}</p><div id="chart"></div></div>
+     <div class="card"><h2>Oportunidades por funil</h2><p class="cap">Leads que entraram em algum funil no período. Clique para abrir.</p><div class="share">${shareBars(fsh, T.opps)}</div>
+     <div class="eng"><div><div class="l">Leads</div><div class="v">${short(C.leads)}</div></div><div><div class="l">No período anterior</div><div class="v">${short(C.prev)}</div></div><div><div class="l">Variação</div><div class="v">${delta(ch(C.leads, C.prev))}</div></div></div></div></div>
+     <p class="cap" style="margin:12px 0 0">Novos leads = contatos criados no CRM no período, de todas as origens (formulários, anúncios, importações e integrações).</p>`;
+}
+function afterLeads() { lineChart(document.getElementById("chart"), D.crm.s, LD, "Novos leads"); bindShare(); }
+
+function viewFunnel(f) {
+  const pv = f.prev, max = Math.max(...f.stages.map(s => s.count), 1);
+  const kl = { lead: "", buy: '<span class="kind buy">compra</span>', refund: '<span class="kind refund">reembolso</span>' };
+  return valueNote() + `<div class="kpis">` +
+    kpi("Oportunidades", fmt(f.opps), ch(f.opps, pv.opps)) +
+    kpi("Pedidos", fmt(f.orders), ch(f.orders, pv.orders)) +
+    kpi("Conversão", pctTxt(pct(f.orders, f.opps)), undefined, "pedidos ÷ oportunidades") +
+    kpi("Reembolsos", fmt(f.refunds), ch(f.refunds, pv.refunds)) +
+    kpi("Valor das oportunidades", valTxt(f.value), noValues() ? undefined : ch(f.value, pv.value)) +
+    kpi("Valor dos pedidos", valTxt(f.orderValue), noValues() ? undefined : ch(f.orderValue, pv.orderValue)) +
+    `</div><div class="card" style="margin-top:16px"><div class="ch"><h2>Etapas do funil · ${f.name}</h2><span class="cap" style="margin:0">número pequeno = período anterior (${D.prevPeriod})</span></div>` +
+    f.stages.map(s => `<div class="stg"><span class="nm">${s.name}${kl[s.kind]}${noValues() ? "" : `<small>${money(s.value)}</small>`}</span><div class="t"><span style="width:${s.count ? Math.max(1, s.count / max * 100) : 0}%;background:${s.kind === "refund" ? "#AF2828" : f.color};opacity:${s.kind === "lead" ? .55 : 1}"></span></div><span class="n">${fmt(s.count)}<small>${fmt(s.prevCount)}</small></span></div>`).join("") +
+    `<p class="cap" style="margin:12px 0 0">Oportunidades que entraram no funil no período, na etapa em que estão hoje.</p></div>` + funnelTable(f.key);
+}
+
+function render() {
+  renderTabs();
+  document.getElementById("per").textContent = D.period;
+  document.getElementById("prev").textContent = D.prevPeriod;
+  document.querySelectorAll("#pseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === D.pkey));
+  const main = document.getElementById("main");
+  const f = D.funnels.find(x => x.key === cur);
+  const foot = `<footer>Fontes: conta oficial de anúncios da Meta e CRM (contatos e oportunidades). As vendas são processadas na Hotmart e registradas no CRM como oportunidades nas etapas de compra. “—” = dado não disponível.</footer>`;
+  if (cur === "ads") { main.innerHTML = viewAds() + foot; afterAds(); }
+  else if (cur === "leads") { main.innerHTML = viewLeads() + foot; afterLeads(); }
+  else if (f) { main.innerHTML = viewFunnel(f) + foot; bindFunnelTable(); }
+  else { cur = "all"; main.innerHTML = viewAll() + foot; afterAll(); }
+}
+document.querySelectorAll("#pseg button").forEach(b => b.onclick = () => { setPeriod(b.dataset.p); render(); });
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+render();
+</script>
+</body>
+</html>
