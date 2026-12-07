@@ -321,10 +321,10 @@ function funnelTable(selKey) {
       <td>${c(f.opps, pv.opps, fmt)}</td><td>${c(f.orders, pv.orders, fmt)}</td><td>${c(f.refunds, pv.refunds, fmt)}</td>
       <td>${c(pct(f.orders, f.opps), pct(pv.orders, pv.opps), pctTxt)}</td><td>${c(f.value, pv.value, valTxt)}</td><td>${c(f.orderValue, pv.orderValue, valTxt)}</td><td>${delta(ch(f.orders, pv.orders))}</td></tr>`;
   }).join("");
-  return `<div class="card tcard"><div class="ch"><h2>Comparativo entre funis</h2><span class="cap" style="margin:0">Clique numa linha para abrir o funil · pedidos vs. período anterior</span></div>
-    <div class="tw"><table id="ftbl"><thead><tr><th>Funil</th><th>Oportunidades</th><th>Pedidos</th><th>Reembolsos</th><th>Conversão</th><th>Valor das oportunidades</th><th>Valor dos pedidos</th><th>Pedidos</th></tr></thead><tbody>${rows}</tbody>
+  return `<div class="card tcard"><div class="ch"><h2>Comparativo entre funis</h2><span class="cap" style="margin:0">Clique numa linha para abrir o funil · vendas vs. período anterior</span></div>
+    <div class="tw"><table id="ftbl"><thead><tr><th>Funil</th><th>Oportunidades</th><th>Vendas</th><th>Reembolsos</th><th>Conversão</th><th>Valor das oportunidades</th><th>Valor das vendas</th><th>Vendas</th></tr></thead><tbody>${rows}</tbody>
     <tfoot><tr><td>Total</td><td>${fmt(T.opps)}</td><td>${fmt(T.orders)}</td><td>${fmt(T.refunds)}</td><td>${pctTxt(pct(T.orders, T.opps))}</td><td>${valTxt(T.value)}</td><td>${valTxt(T.orderValue)}</td><td></td></tr></tfoot></table></div>
-    <p class="cap" style="margin:10px 0 0">Pedidos = oportunidades nas etapas de compra. Conversão = pedidos ÷ oportunidades. Contagem pela data de entrada da oportunidade no funil.</p></div>`;
+    <p class="cap" style="margin:10px 0 0">Vendas = oportunidades nas etapas de compra. Conversão = vendas ÷ oportunidades. Contagem pela data de entrada da oportunidade no funil.</p></div>`;
 }
 function bindFunnelTable() { document.querySelectorAll("#ftbl tbody tr").forEach(r => r.onclick = () => { cur = cur === r.dataset.k ? "all" : r.dataset.k; metric = null; render(); }); }
 function campTable() {
@@ -353,12 +353,12 @@ function viewAll() {
     kpi("Novos leads", fmt(C.leads), ch(C.leads, C.prev)) +
     kpi("Custo por cadastro", money(div(A.spend, A.cad)), undefined, "investimento ÷ cadastros dos anúncios") +
     kpi("Oportunidades", fmt(T.opps), ch(T.opps, T.prev.opps)) +
-    kpi("Pedidos", fmt(T.orders), ch(T.orders, T.prev.orders)) +
+    kpi("Vendas", fmt(T.orders), ch(T.orders, T.prev.orders)) +
     kpi("Valor das oportunidades", valTxt(T.value), noValues() ? undefined : ch(T.value, T.prev.value)) +
     `</div><div class="grid2"><div class="card"><div class="ch"><h2>${m[0]} ${UNIT[D.unit][0]}</h2>${segHTML("metric", [["leads", "Leads"], ["spend", "Investimento"], ["cad", "Cadastros"], ["clicks", "Cliques"]], metric)}</div>
       <p class="cap">${UNIT[D.unit][1]} Passe o mouse para ver os valores.</p><div id="chart"></div></div>
-      <div class="card"><h2>Pedidos por funil</h2><p class="cap">Clique num funil para abrir o detalhe.</p><div class="share">${shareBars(fsh, T.orders)}</div>
-      <div class="eng"><div><div class="l">Oportunidades</div><div class="v">${fmt(T.opps)}</div></div><div><div class="l">Pedidos</div><div class="v">${fmt(T.orders)}</div></div><div><div class="l">Conversão</div><div class="v">${pctTxt(pct(T.orders, T.opps))}</div></div></div></div></div>` +
+      <div class="card"><h2>Vendas por funil</h2><p class="cap">Clique num funil para abrir o detalhe.</p><div class="share">${shareBars(fsh, T.orders)}</div>
+      <div class="eng"><div><div class="l">Oportunidades</div><div class="v">${fmt(T.opps)}</div></div><div><div class="l">Vendas</div><div class="v">${fmt(T.orders)}</div></div><div><div class="l">Conversão</div><div class="v">${pctTxt(pct(T.orders, T.opps))}</div></div></div></div></div>` +
     funnelTable(null) + campTable();
 }
 function afterAll() {
@@ -412,7 +412,7 @@ function viewLeads() {
     kpi("Cadastros pelos anúncios", fmt(A.cad), ch(A.cad, A.prev.cad)) +
     kpi("Custo por lead", money(div(A.spend, C.leads)), undefined, "investimento ÷ novos leads") +
     kpi("Oportunidades criadas", fmt(T.opps), ch(T.opps, T.prev.opps)) +
-    kpi("Pedidos", fmt(T.orders), ch(T.orders, T.prev.orders)) +
+    kpi("Vendas", fmt(T.orders), ch(T.orders, T.prev.orders)) +
     `</div><div class="grid2"><div class="card"><div class="ch"><h2>Novos leads ${UNIT[D.unit][0]}</h2></div><p class="cap">${UNITL[D.unit]}</p><div id="chart"></div></div>
      <div class="card"><h2>Oportunidades por funil</h2><p class="cap">Leads que entraram em algum funil no período. Clique para abrir.</p><div class="share">${shareBars(fsh, T.opps)}</div>
      <div class="eng"><div><div class="l">Leads</div><div class="v">${short(C.leads)}</div></div><div><div class="l">No período anterior</div><div class="v">${short(C.prev)}</div></div><div><div class="l">Variação</div><div class="v">${delta(ch(C.leads, C.prev))}</div></div></div></div></div>
@@ -425,11 +425,11 @@ function viewFunnel(f) {
   const kl = { lead: "", buy: '<span class="kind buy">compra</span>', refund: '<span class="kind refund">reembolso</span>' };
   return valueNote() + `<div class="kpis">` +
     kpi("Oportunidades", fmt(f.opps), ch(f.opps, pv.opps)) +
-    kpi("Pedidos", fmt(f.orders), ch(f.orders, pv.orders)) +
-    kpi("Conversão", pctTxt(pct(f.orders, f.opps)), undefined, "pedidos ÷ oportunidades") +
+    kpi("Vendas", fmt(f.orders), ch(f.orders, pv.orders)) +
+    kpi("Conversão", pctTxt(pct(f.orders, f.opps)), undefined, "vendas ÷ oportunidades") +
     kpi("Reembolsos", fmt(f.refunds), ch(f.refunds, pv.refunds)) +
     kpi("Valor das oportunidades", valTxt(f.value), noValues() ? undefined : ch(f.value, pv.value)) +
-    kpi("Valor dos pedidos", valTxt(f.orderValue), noValues() ? undefined : ch(f.orderValue, pv.orderValue)) +
+    kpi("Valor das vendas", valTxt(f.orderValue), noValues() ? undefined : ch(f.orderValue, pv.orderValue)) +
     `</div><div class="card" style="margin-top:16px"><div class="ch"><h2>Etapas do funil · ${f.name}</h2><span class="cap" style="margin:0">número pequeno = período anterior (${D.prevPeriod})</span></div>` +
     f.stages.map(s => `<div class="stg"><span class="nm">${s.name}${kl[s.kind]}${noValues() ? "" : `<small>${money(s.value)}</small>`}</span><div class="t"><span style="width:${s.count ? Math.max(1, s.count / max * 100) : 0}%;background:${s.kind === "refund" ? "#AF2828" : f.color};opacity:${s.kind === "lead" ? .55 : 1}"></span></div><span class="n">${fmt(s.count)}<small>${fmt(s.prevCount)}</small></span></div>`).join("") +
     `<p class="cap" style="margin:12px 0 0">Oportunidades que entraram no funil no período, na etapa em que estão hoje.</p></div>` + funnelTable(f.key);
