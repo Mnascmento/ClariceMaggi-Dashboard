@@ -1,0 +1,6 @@
+# Gerado por utm_to_raw.py — não editar à mão
+# inscritos com oportunidade no funil DI-DEZ26, pela origem gravada na pasta de rastreamento do contato
+TOTAL=892
+ORIGENS=[('Anúncios Meta (Facebook/Instagram)', 565, []), ('Sem UTM', 236, [('veio de rede social', 158), ('acesso direto', 44), ('não identificado', 24), ('automação do CRM', 8), ('busca no Google', 1), ('cadastro manual', 1)]), ('Instagram orgânico', 46, [('Link na bio', 25), ('Stories', 21)]), ('E-mail marketing', 29, []), ('TikTok (bio)', 7, []), ('WhatsApp (comunidade)', 7, []), ('YouTube (descrição)', 2, [])]
+PUBLICOS=[('Remarketing (engajados e seguidores)', 287), ('Público aberto (Advantage+)', 274), ('Campanhas anteriores (setembro)', 4)]
+CRIATIVOS=[('CRIATIVO 5 - G2', 256), ('CRIATIVO 3 - G1', 102), ('CRIATIVO 1 - G2', 61), ('CRIATIVO 5 - G1', 41), ('CRIATIVO 8 - G2', 36), ('CRIATIVO 6 - G2', 21), ('CRIATIVO 3 - G2', 11), ('CRIATIVO 7 - G2', 11), ('CRIATIVO 9 - G2', 7), ('Outros (campanhas anteriores)', 4), ('CRIATIVO 10 - G2', 3), ('CRIATIVO 2 - G2', 3), ('CRIATIVO 4 - G2', 3), ('CRIATIVO 1 - G1', 1), ('CRIATIVO 4 - G1', 1), ('CRIATIVO 10 - G1', 1), ('CRIATIVO 6 - G1', 1), ('CRIATIVO 7 - G1', 1), ('CRIATIVO 8 - G1', 1)]
