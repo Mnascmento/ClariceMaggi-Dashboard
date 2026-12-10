@@ -18,3 +18,11 @@ REEMBOLSOS=[('Kit 3 combos', 11), ('Curadoria Casa Inteligente', 3), ('Combo Sal
 REEMBOLSO_TAXA=12.33
 # Tráfego pago de novembro (Meta Ads, conta conectada act_889325445906453): nenhum gasto registrado de 1 a 30/11/2026
 ADS_NOV=dict(spend=0.0,impr=0,clicks=0)
+# Conciliação com o painel da Hotmart (receita líquida de 03/11 a 10/12/2026, status Aprovada + Completa)
+HOTMART_LIQUIDO=39938.88
+CONCILIACAO=[  # (descrição, valor líquido, sinal: -1 = está na Hotmart e não no funil; +1 = o funil conta a mais)
+ ("compras de teste do Sérgio", 20.98, -1),
+ ("parcelas de compras antigas, feitas antes da campanha", 349.53, -1),
+ ("uma venda de 07/11, antes do início da Black", 47.20, -1),
+ ("2 vendas do Kit 3 no parcelamento inteligente: a Hotmart conta só a parcela já recebida e o funil conta o valor cheio", 845.72, +1),
+]
