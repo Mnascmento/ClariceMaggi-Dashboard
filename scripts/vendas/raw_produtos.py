@@ -6,6 +6,7 @@ PRODUTOS=[
  ('Kit 3 combos (Estar/TV, Jantar e Quarto)', 58, 34626.01, 28569.65),
  ('Combo Sala de Estar e TV', 20, 5940.0, 4878.0),
  ('Curadoria Casa Inteligente', 12, 3007.6, 2485.7),
+ ('Kit 2 combos (Estar/TV e Quarto)', 4, 1988.0, 1638.72),
  ('Kit 2 combos (Estar/TV e Jantar)', 3, 1491.0, 1229.04),
  ('Guia de medidas e ergonomia', 8, 776.0, 645.28),
  ('Combo Quarto de Casal', 2, 594.0, 487.8),

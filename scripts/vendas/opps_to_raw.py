@@ -7,6 +7,8 @@ STAGES=[("a399ffc4-0e93-4cc7-9c28-9525241c9f19","Lead BF","lead"),("b0a63330-aa5
         ("4f80d6be-5cfa-49d7-a44e-257f7e78090d","Comprou 1","buy"),("b772987a-8abf-4805-b84f-ef90dbee0484","Comprou 2","buy"),
         ("f82f4ff1-2c21-4dc4-a53c-0886b81ba237","Comprou 3","buy"),("dfa37f22-c9ff-467c-b1f5-1caf0ed767fc","Upgrade Completo","buy"),
         ("3693bb6a-d570-4b1f-9c9a-664b489e694d","Perdido/Reembolsado","refund")]
+# Oportunidades criadas à mão depois da compra: usar a data real da venda na Hotmart (horário de Brasília)
+DATA_VENDA={"8qdtPaMGlNYIiuO38aE1":"2026-11-13","pTI4suqjFtLk1HIi5pqo":"2026-11-14","zwChufKqdwJHwtWyWn3E":"2026-11-19","s1DNfKiNgCWH45IALSR2":"2026-11-28"}
 updated=sys.argv[1]; opps={}; total=None
 for f in sys.argv[2:]:
     d=json.load(open(f)); d=d.get('data',d)
@@ -23,7 +25,7 @@ for o in opps.values():
     v=float(o.get('monetaryValue') or 0); s=o['pipelineStageId']
     st[s][0]+=1; st[s][1]+=v
     if kind[s]=="buy":
-        d=brt(o['createdAt']); days.setdefault(d,[0,0.0]); days[d][0]+=1; days[d][1]+=v
+        d=DATA_VENDA.get(o['id']) or brt(o['createdAt']); days.setdefault(d,[0,0.0]); days[d][0]+=1; days[d][1]+=v
         if not v: noval+=1
 lines=["# Gerado por opps_to_raw.py — não editar à mão",f"UPDATED={updated!r}",
  "# etapas do funil Black Friday: (nome, tipo, quantidade, valor)",
