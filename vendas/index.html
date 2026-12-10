@@ -200,7 +200,7 @@ function view() {
   const P = BF.produtos, pv = P.reduce((a, p) => a + p.value, 0), pq = P.reduce((a, p) => a + p.qty, 0), pn = P.reduce((a, p) => a + p.net, 0), rq = BF.refunds.reduce((a, x) => a + x.qty, 0);
   return `<div class="note"><b>Por que o líquido do painel (${money(pn)}) não é igual ao da Hotmart (${money(BF.hotmart)}):</b> o painel conta só as vendas que estão no funil da Black. A diferença vem de:<ul style="margin:6px 0 4px;padding-left:20px">` +
     BF.conc.map(c => `<li>${c.desc} (${c.sign < 0 ? "estão na Hotmart, não no funil" : "a mais no funil"}: ${money(c.value)});</li>`).join("") +
-    `</ul>Os ${fmt(rq)} pedidos de reembolso registrados na Hotmart não entram em nenhum dos dois números.${BF.noval ? ` ${fmt(BF.noval)} vendas do funil seguem sem valor, porque a compra delas não aparece no relatório.` : ""}</div>` +
+    `</ul>Os ${fmt(rq)} pedidos de reembolso registrados na Hotmart não entram em nenhum dos dois números.</div>` +
     `<div class="kpis k4">` +
     kpi("Vendas da Black", fmt(n), "clientes nas etapas de compra do funil") +
     kpi("Faturamento bruto", money(v), `líquido: ${money(pn)} (após a taxa da Hotmart)`) +
