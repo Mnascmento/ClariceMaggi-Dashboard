@@ -199,7 +199,7 @@ function view() {
   const best = BF.val.indexOf(Math.max(...BF.val));
   const P = BF.produtos, pv = P.reduce((a, p) => a + p.value, 0), pq = P.reduce((a, p) => a + p.qty, 0), pn = P.reduce((a, p) => a + p.net, 0), rq = BF.refunds.reduce((a, x) => a + x.qty, 0);
   const cPlus = BF.conc.filter(c => c.sign > 0).reduce((a, c) => a + c.value, 0), cMinus = BF.conc.filter(c => c.sign < 0).reduce((a, c) => a + c.value, 0);
-  return `<div class="note"><b>Por que o líquido do painel (${money(pn)}) é ${pn >= BF.hotmart ? "maior" : "menor"} que o da Hotmart (${money(BF.hotmart)})?</b> Duas vendas do Kit 3 foram no parcelamento inteligente: a Hotmart conta só as parcelas já pagas, e o painel conta o valor total que elas vão render (+${money(cPlus)}). Já a Hotmart inclui compras de teste, parcelas de compras antigas e uma venda de antes da Black, que não são da campanha (−${money(cMinus)}). Os ${fmt(rq)} pedidos de reembolso não entram em nenhum dos dois números.</div>` +
+  return `<div class="note"><b>Diferença do valor líquido do painel (${money(pn)}) x Hotmart (${money(BF.hotmart)}):</b> Duas vendas do Kit 3 foram no parcelamento inteligente: a Hotmart conta só as parcelas já pagas, e o painel conta o valor total que elas vão render (+${money(cPlus)}). Já a Hotmart inclui compras de teste, parcelas de compras antigas e uma venda de antes da Black, que não são da campanha (−${money(cMinus)}). Os ${fmt(rq)} pedidos de reembolso não entram em nenhum dos dois números.</div>` +
     `<div class="kpis k4">` +
     kpi("Vendas da Black", fmt(n), "clientes nas etapas de compra do funil") +
     kpi("Faturamento bruto", money(v), `líquido: ${money(pn)} (após a taxa da Hotmart)`) +
