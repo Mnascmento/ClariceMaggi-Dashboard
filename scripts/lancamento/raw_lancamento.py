@@ -1,0 +1,25 @@
+# Dados brutos do painel do lançamento Decoração Inteligente – DEZ26 — editar a cada atualização
+UPDATED="10/12/2026 00:58"
+START="2026-12-01"
+TODAY="2026-12-10"   # dia corrente (parcial)
+# inscritos que entraram no funil DI-DEZ26 por dia (data de entrada, horário de Brasília)
+INSCRITOS={"2026-12-01":26,"2026-12-02":77,"2026-12-03":81,"2026-12-04":76,"2026-12-05":54,
+           "2026-12-06":114,"2026-12-07":169,"2026-12-08":153,"2026-12-09":135,"2026-12-10":8}
+# etapas do funil hoje: (nome, tipo, quantidade)
+ETAPAS=[("Inscritos","lead",893),("Follow-Up","lead",0),("Recuperação","lead",0),("Compra Aprovada","buy",0),("Reembolso","refund",0)]
+# stats: sent, accepted, delivered, opened, clicked, unsubscribed, complained, permanentFail, temporaryFail, rejected, failed
+CAMPS=[
+ ("2026-12-01","CV1 | DI-DEZ26",(4843,4843,4637,447,26,3,0,206,0,0,0)),
+ ("2026-12-04","CV3 | DI-DEZ26",(4783,4783,4575,438,10,3,0,208,0,0,0)),
+ ("2026-12-04","CV2 | DI-DEZ26",(5003,4961,4740,449,18,3,1,221,0,0,42)),
+ ("2026-12-05","AQ1 | DI-DEZ26",(246,246,242,20,0,0,0,4,0,0,0)),
+ ("2026-12-06","CV2-L | DI-DEZ26",(4955,4955,4731,457,21,6,0,224,0,0,0)),
+ ("2026-12-07","CV4 | DI-DEZ26",(4544,4544,4532,434,11,5,1,12,0,0,0)),
+ ("2026-12-07","AQ2 | DI-DEZ26",(247,247,242,28,0,1,0,5,0,0,0)),
+ ("2026-12-08","AQ3 | DI-DEZ26",(557,557,536,42,0,0,0,21,0,0,0)),
+ ("2026-12-09","CV5 | DI-DEZ26",(4460,4460,4450,241,2,3,0,10,0,0,0)),
+ ("2026-12-09","AQ4 | DI-DEZ26",(557,557,535,15,0,0,0,21,1,0,0)),
+]
+SCHEDULED=["AQ5 | DI-DEZ26"]
+# automação de e-mail do lançamento (criada em 1/12): acumulado
+AUTOS=[("Automação DI-DEZ26 – Inscritos",(1640,1635,1513,122,34,2,0,122,0,0,5))]
