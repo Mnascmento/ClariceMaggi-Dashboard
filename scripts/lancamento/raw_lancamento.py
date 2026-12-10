@@ -23,3 +23,8 @@ CAMPS=[
 SCHEDULED=["AQ5 | DI-DEZ26"]
 # automação de e-mail do lançamento (criada em 1/12): acumulado
 AUTOS=[("Automação DI-DEZ26 – Inscritos",(1640,1635,1513,122,34,2,0,122,0,0,5))]
+# tráfego pago (Meta Ads, conta conectada) de 1/12 até agora — todo o investimento de dezembro é do DI-DEZ26
+ADS=dict(spend=1491.09,impr=44264,reach=19181,clicks=4089,link=2557,lpv=2344,cad=574,leads=531)
+ADS_DAYS={"2026-12-01":(42.63,9),"2026-12-02":(121.34,48),"2026-12-03":(103.32,31),"2026-12-04":(93.21,15),"2026-12-05":(136.23,41),
+          "2026-12-06":(214.81,68),"2026-12-07":(259.23,100),"2026-12-08":(263.76,134),"2026-12-09":(240.31,124),"2026-12-10":(16.25,4)}  # (investimento, cadastros do pixel)
+ADS_CAMPS=[("[LEAD - DI - L2]","Ativa",1491.09,44264,4089)]

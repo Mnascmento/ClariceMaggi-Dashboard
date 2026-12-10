@@ -1,33 +1,23 @@
-# Gera os dados do painel /vendas a partir de raw_vendas.py e grava na linha "const VD = ...;" de vendas/index.html
-import json,sys,os,re
+# Gera os dados do painel /vendas (campanha Black Friday) e grava a linha "const BF = ...;" de vendas/index.html
+import json,sys,os,re,datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
-from raw_vendas import P, UPDATED
-FUN=[dict(key="bf",name="Black Friday 2026",color="#8E3B46",
-      stages=[("Lead BF","lead"),("Carrinho abandonado","lead"),("Comprou 1","buy"),("Comprou 2","buy"),("Comprou 3","buy"),("Upgrade Completo","buy"),("Perdido/Reembolsado","refund")]),
-     dict(key="di",name="Decoração Inteligente – DEZ26",color="#C8892B",
-      stages=[("Inscritos","lead"),("Follow-Up","lead"),("Recuperação","lead"),("Compra Aprovada","buy"),("Reembolso","refund")])]
-AK=["spend","impr","reach","clicks","link","lpv","cad","leads","conv","chk","buy"]
-out={"updated":UPDATED,"periods":{}}
-for k,p in P.items():
-    n=len(p["weeks"])
-    for s in p["ads_s"].values(): assert len(s)==n,(k,'ads_s')
-    assert len(p["crm"])==n and len(p["partial"])==n,(k,'crm')
-    ads=dict(zip(AK,p["ads"])); ads["prev"]=dict(zip(AK,p["ads_prev"])); ads["s"]=p["ads_s"]
-    funs=[]
-    for f in FUN:
-        r=p["fun"][f["key"]]; assert len(r["c"])==len(f["stages"])
-        st=[dict(name=s[0],kind=s[1],count=r["c"][i],value=r["v"][i],prevCount=r["prev_c"][i],prevValue=r["prev_v"][i]) for i,s in enumerate(f["stages"])]
-        def agg(key,kind=None): return sum(x[key] for x in st if kind is None or x["kind"]==kind)
-        funs.append(dict(key=f["key"],name=f["name"],color=f["color"],stages=st,
-          opps=agg("count"),orders=agg("count","buy"),refunds=agg("count","refund"),value=agg("value"),orderValue=agg("value","buy"),
-          prev=dict(opps=agg("prevCount"),orders=agg("prevCount","buy"),refunds=agg("prevCount","refund"),value=agg("prevValue"),orderValue=agg("prevValue","buy"))))
-    out["periods"][k]=dict(label=p["label"],unit=p["unit"],period=p["period"],prevPeriod=p["prevtxt"],weeks=p["weeks"],partial=[bool(x) for x in p["partial"]],
-      ads=ads,crm=dict(leads=sum(p["crm"]),prev=p["crm_prev"],s=p["crm"]),funnels=funs,
-      camps=[dict(name=c[0],status=c[1],spend=c[2],impr=c[3],clicks=c[4]) for c in p["camps"]])
-    print(k,"leads",sum(p["crm"]),"spend",ads["spend"],"orders",[f["orders"] for f in funs])
+from raw_vendas import UPDATED,STAGES,DAYS,NOVAL
+from raw_produtos import REPORT,PRODUTOS,ADS_NOV
+MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"]
+ds=sorted(DAYS); s=dt.date.fromisoformat(ds[0])
+e=dt.datetime.strptime(UPDATED[:10],"%d/%m/%Y").date()
+days=[(s+dt.timedelta(i)).isoformat() for i in range((e-s).days+1)]
+cnt=[DAYS.get(d,[0,0])[0] for d in days]; val=[DAYS.get(d,[0,0])[1] for d in days]
+buy=[x for x in STAGES if x[1]=="buy"]
+assert sum(cnt)==sum(x[2] for x in buy), "dias e etapas não batem"
+per=f"{s.day} {MES[s.month-1]} – {e.day} {MES[e.month-1]} {e.year}" if s.month!=e.month else f"{s.day} – {e.day} {MES[e.month-1]} {e.year}"
+out=dict(updated=UPDATED,period=per,days=days,cnt=cnt,val=val,noval=NOVAL,
+  stages=[dict(name=n,kind=k,count=c,value=v) for n,k,c,v in STAGES],
+  report=REPORT,ads=ADS_NOV,produtos=[dict(name=n,qty=q,value=v) for n,q,v in PRODUTOS])
+print("vendas",sum(cnt),"valor",round(sum(val),2),"dias",len(days))
 data=json.dumps(out,ensure_ascii=False,separators=(',',':'))
 page=os.path.join(HERE,'..','..','vendas','index.html')
 h=open(page).read()
-h,n=re.subn(r'^const VD = .*;$',lambda m:'const VD = '+data+';',h,flags=re.M)
-assert n==1,'linha const VD não encontrada'
+h,n=re.subn(r'^const BF = .*;$',lambda m:'const BF = '+data+';',h,flags=re.M)
+assert n==1,'linha const BF não encontrada'
 open(page,'w').write(h); print('vendas/index.html atualizado')
