@@ -1,5 +1,5 @@
 # Gerado por opps_to_raw.py — não editar à mão
-UPDATED='10/12/2026 07:23'
+UPDATED='11/12/2026 07:24'
 # etapas do funil Black Friday: (nome, tipo, quantidade, valor)
 STAGES=[('Lead BF', 'lead', 0, 0.0), ('Carrinho abandonado', 'lead', 0, 0.0), ('Comprou 1', 'buy', 47, 14085.3), ('Comprou 2', 'buy', 7, 3479.0), ('Comprou 3', 'buy', 59, 31386.91), ('Upgrade Completo', 'buy', 0, 0.0), ('Perdido/Reembolsado', 'refund', 0, 0.0)]
 # vendas (oportunidades nas etapas de compra) por dia de entrada no funil: data -> [quantidade, valor]
