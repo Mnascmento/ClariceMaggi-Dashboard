@@ -12,7 +12,9 @@ def rng(a,b):
     if a==b: return d1(a)
     if a.month==b.month: return f"{a.day}–{b.day} {MES[b.month-1]}"
     return f"{d1(a)}–{d1(b)}"
-def per(a,b): return (f"{a.day} – {b.day} {MES[b.month-1]} {b.year}" if a.month==b.month and a.year==b.year else f"{d1(a)} – {d1(b)} {b.year}")
+def per(a,b):
+    if a.year!=b.year: return f"{d1(a)} {a.year} – {d1(b)} {b.year}"
+    return (f"{a.day} – {b.day} {MES[b.month-1]} {b.year}" if a.month==b.month else f"{d1(a)} – {d1(b)} {b.year}")
 def buckets(a,b,unit):
     out=[];d=a
     while d<=b:
